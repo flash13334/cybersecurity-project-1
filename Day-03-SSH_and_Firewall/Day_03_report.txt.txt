@@ -1,0 +1,91 @@
+DAY 3 — SSH AND FIREWALL SECURITY
+
+Objective
+
+The objective of Day 3 was to examine SSH authentication activity on a Linux system and configure the UFW 
+firewall to protect the system while keeping SSH access available.
+
+TOOLS USED
+
+- Ubuntu Linux
+- OpenSSH
+- UFW (Uncomplicated Firewall)
+- Linux Terminal
+- Authentication Logs
+
+SSH INVESTIGATION
+
+I examined the SSH authentication logs to identify possible login activity.
+
+The investigation included checking for:
+- Failed SSH password attempts
+- Successful SSH logins
+- Invalid SSH users
+- SSH service status
+- SSH listening on port 22
+
+FINDINGS
+
+- No "Accepted password" entries were found during the check.
+- No "Invalid user" SSH attempts were found.
+- The SSH service was active and running.
+- The SSH server was listening on port 22.
+
+FIREWALL CONFIGURATION
+
+Initially, UFW was inactive.
+
+I added an SSH rule before enabling the firewall:
+
+sudo ufw allow ssh
+
+The rule was successfully added for both IPv4 and IPv6.
+
+I then enabled UFW:
+
+sudo ufw enable
+
+The firewall reported that it was active and enabled on system startup.
+
+FINAL FIREWALL CONFIGURATION
+
+The final configuration showed:
+
+- Firewall: Active
+- Incoming traffic: Denied by default
+- Outgoing traffic: Allowed
+- SSH: Allowed on port 22/tcp
+- IPv6 SSH: Allowed on port 22/tcp
+
+SECURITY OBSERVATION
+
+SSH is currently allowed from Anywhere.
+
+This configuration allows remote SSH connections, but it can increase the attack surface. In a production environment, SSH access should preferably be restricted to trusted networks or IP addresses where practical.
+
+Only necessary services should be exposed to the network.
+
+EVIDENCE
+
+The following screenshots were captured during the project:
+
+05-no-successful-ssh-login.jpg
+06-no-invalid-ssh-user.jpg
+07-failed-ssh-login-count.jpg
+08-ssh-service-status.jpg
+09-firewall-status-inactive.jpg
+10-firewall-allow-ssh.jpg
+11-firewall-enabled.jpg
+12-firewall-rules-verified.jpg
+13-numbered-firewall-rules.jpg
+14-firewall-ssh-verified.jpg
+15-ssh-final-verification.jpg
+16-final-firewall-verification.jpg
+
+CONCLUSION
+
+Day 3 demonstrated basic Linux server security practices by investigating SSH authentication logs, verifying the SSH service, configuring UFW, allowing required SSH traffic, and applying a default-deny policy for incoming connections.
+
+The final SSH and firewall configuration was verified using Linux system and UFW commands.
+
+DAY 3 STATUS: COMPLETED

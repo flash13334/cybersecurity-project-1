@@ -1,0 +1,50 @@
+DAY 5 — FINAL SECURITY ASSESSMENT
+
+1. SSH SECURITY
+Finding:
+SSH is listening on port 22 and UFW allows SSH from any source.
+
+Risk:
+Increased exposure to unauthorized login attempts.
+
+Recommendation:
+Restrict SSH access to trusted networks where practical and use strong authentication.
+
+2. USER PRIVILEGES
+Finding:
+The flash account belongs to the sudo group.
+
+Risk:
+A compromised administrative account could make system-level changes.
+
+Recommendation:
+Limit administrative privileges to trusted users.
+
+3. SSH AUTHENTICATION
+Finding:
+No failed SSH authentication attempts were found in the SSH journal during the assessment.
+
+Status:
+No suspicious failed SSH authentication activity identified.
+
+4. SYSTEM UPDATES
+Finding:
+Packages were available for upgrade.
+
+Recommendation:
+Keep Ubuntu regularly updated and apply security updates promptly.
+
+5. FIREWALL
+Finding:
+UFW is active.
+
+Positive control:
+The firewall is enabled and provides filtering for incoming traffic.
+
+CONCLUSION:
+The Ubuntu Server has several basic security controls in place,
+including an active firewall, SSH service monitoring, logging,
+automatic updates, and controlled administrative access.
+
+The main security improvement identified is restricting SSH access
+where practical and maintaining regular system updates.
